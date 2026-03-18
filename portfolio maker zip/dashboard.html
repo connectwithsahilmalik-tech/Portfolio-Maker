@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PortfolioMaker — Dashboard</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body class="dashboard-body">
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-dot"></span>
+      <span class="brand-name">PortfolioMaker</span>
+    </div>
+    <div class="nav-links">
+      <a href="dashboard.html" class="nav-link active">Workspace</a>
+      <a href="portfolio.html" class="nav-link">Preview</a>
+    </div>
+    <div class="nav-right">
+      <span class="nav-user" id="nav-username">—</span>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <!-- ===== MAIN LAYOUT ===== -->
+  <main class="dashboard-main">
+
+    <!-- ===== LEFT: EDITOR ===== -->
+    <section class="editor-panel">
+
+      <div class="panel-header">
+        <h2>Edit Portfolio</h2>
+        <p>Fill in your details below. Preview updates live.</p>
+      </div>
+
+      <!-- Template Selector -->
+      <div class="template-section">
+        <label class="section-label">Choose Template</label>
+        <div class="template-grid">
+          <div class="template-card active" data-template="minimal" onclick="selectTemplate(this,'minimal')">
+            <div class="tmpl-thumb tmpl-minimal">
+              <div class="th-line thick"></div>
+              <div class="th-line"></div>
+              <div class="th-line short"></div>
+              <div class="th-pills"><span></span><span></span><span></span></div>
+            </div>
+            <span>Minimal</span>
+          </div>
+          <div class="template-card" data-template="card" onclick="selectTemplate(this,'card')">
+            <div class="tmpl-thumb tmpl-card">
+              <div class="th-card-grid">
+                <div class="th-card"></div>
+                <div class="th-card"></div>
+                <div class="th-card"></div>
+                <div class="th-card"></div>
+              </div>
+            </div>
+            <span>Card Grid</span>
+          </div>
+          <div class="template-card" data-template="sidebar" onclick="selectTemplate(this,'sidebar')">
+            <div class="tmpl-thumb tmpl-sidebar">
+              <div class="th-sidebar"></div>
+              <div class="th-content">
+                <div class="th-line"></div>
+                <div class="th-line short"></div>
+                <div class="th-line"></div>
+              </div>
+            </div>
+            <span>Sidebar</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Fields -->
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="f-name" placeholder="e.g. Arjun Sharma" oninput="livePreview()"/>
+      </div>
+
+      <div class="form-group">
+        <label>Bio / About</label>
+        <textarea id="f-bio" rows="3" placeholder="A short intro about yourself..." oninput="livePreview()"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Skills <span class="hint-text">(comma separated, e.g. Python, React, SQL)</span></label>
+        <input type="text" id="f-skills" placeholder="HTML, CSS, JavaScript, Python" oninput="livePreview()"/>
+      </div>
+
+      <!-- Projects builder -->
+      <div class="form-group">
+        <label>Projects</label>
+        <div id="projects-list"></div>
+        <button class="btn-add-project" onclick="addProject()">+ Add Project</button>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="form-actions">
+        <button class="btn-primary" onclick="savePortfolio()">Save Portfolio</button>
+        <button class="btn-ghost" onclick="clearForm()">Clear Form</button>
+        <a href="portfolio.html" class="btn-outline">View Full Preview →</a>
+      </div>
+    </section>
+
+    <!-- ===== RIGHT: PREVIEW ===== -->
+    <section class="preview-panel">
+      <div class="preview-header">
+        <h3>Live Preview</h3>
+        <span class="preview-badge" id="active-template-badge">minimal</span>
+      </div>
+      <div class="preview-frame" id="preview-frame">
+        <div class="preview-empty">
+          <div class="empty-icon">✦</div>
+          <p>Start typing to see your portfolio come alive</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== SAVED HISTORY ===== -->
+  <section class="history-section">
+    <div class="history-header">
+      <h3>Saved Portfolios</h3>
+      <span class="history-count" id="history-count">0 saved</span>
+    </div>
+    <div class="history-list" id="history-list">
+      <p class="empty-history">No saved portfolios yet. Save one above to see it here.</p>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
